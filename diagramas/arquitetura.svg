@@ -66,14 +66,14 @@
   <text x="720" y="358" font-size="15" font-weight="700" fill="#4c1d95">VM1 wazuh-server · .10</text>
   <text x="720" y="380" font-size="12" fill="#4c1d95">SIEM Wazuh · SEM automação (escala p/ humano)</text>
 
-  <path d="M570 190 C640 170 650 150 698 145" fill="none" stroke="#15803d" stroke-width="2.5" marker-end="url(#g)"/>
-  <text x="600" y="160" font-size="11" fill="#15803d">SSH + Ansible</text>
-  <path d="M270 160 C420 90 600 95 698 115" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#a)"/>
+  <path d="M570 175 C630 150 650 142 698 142" fill="none" stroke="#15803d" stroke-width="2.5" marker-end="url(#g)"/>
+  <text x="612" y="128" font-size="11" fill="#15803d">SSH + Ansible</text>
+  <path d="M600 178 L698 178" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#a)"/>
   <path d="M600 260 L698 260" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#o)"/>
   <text x="604" y="252" font-size="11" fill="#c2410c">comando remoto</text>
   <path d="M600 370 L698 370" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#a)"/>
   <text x="604" y="362" font-size="11" fill="#475569">coleta 10050</text>
-  <line x1="600" y1="260" x2="600" y2="370" stroke="#475569" stroke-width="1" stroke-dasharray="2 3"/>
+  <line x1="600" y1="178" x2="600" y2="370" stroke="#475569" stroke-width="1" stroke-dasharray="2 3"/>
 
   <!-- results -->
   <rect x="40" y="460" width="1020" height="150" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
