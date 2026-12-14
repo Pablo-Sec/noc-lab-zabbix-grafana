@@ -35,6 +35,8 @@ Every number below was **observed** in the lab, not estimated.
 | S4 | Nginx down 4× in a row | 3 remediations; the **circuit breaker blocks** the 4th and escalates | 56–60 s | 2.5–3.1 s · 🛑 4th blocked |
 | S5 | Wazuh SIEM stopped | **Deliberately not automated** → analyst investigates (possible T1562) | 64 s | ~3 min (human) |
 
+Screenshots of every scenario: [evidencias/](evidencias/README.md)
+
 ### Real issues found (and fixed) while testing
 
 | Symptom | Root cause | Fix |

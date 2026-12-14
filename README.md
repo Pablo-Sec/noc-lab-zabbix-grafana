@@ -83,7 +83,7 @@ Todos os números abaixo foram **observados** no laboratório (13/12/2026 e 10/1
 | S4 | Nginx caindo 4× seguidas | 3 remediações; na 4ª o **disjuntor bloqueia** e escala | 56–60 s | 2,5–3,1 s · 🛑 4ª bloqueada |
 | S5 | SIEM Wazuh parado | **Sem automação de propósito** → analista investiga | 64 s | ~3 min (humano) |
 
-Linha do tempo de cada cenário: [docs/06-cenarios-incidentes.md](docs/06-cenarios-incidentes.md)
+Linha do tempo de cada cenário: [docs/06-cenarios-incidentes.md](docs/06-cenarios-incidentes.md) · Prints: [evidencias/](evidencias/README.md)
 
 ### Problemas reais encontrados (e corrigidos) durante os testes
 
