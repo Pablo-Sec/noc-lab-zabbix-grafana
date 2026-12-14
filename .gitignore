@@ -1,0 +1,20 @@
+# Segredos — NUNCA versionar
+docker/.env
+docker/secrets/
+*.key
+*_ssh_key
+*_ssh_key.pub
+known_hosts
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Diversos
+*.log
+.DS_Store
+Thumbs.db
+*.msi
+*.deb

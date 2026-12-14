@@ -1,0 +1,10 @@
+# Scripts Linux precisam de fim de linha LF (CRLF quebra o bash na VM)
+*.sh   text eol=lf
+*.py   text eol=lf
+*.yml  text eol=lf
+*.cfg  text eol=lf
+*.ini  text eol=lf
+*.js   text eol=lf
+Dockerfile text eol=lf
+*.ps1  text eol=crlf
+*.png  binary

@@ -1,0 +1,47 @@
+---
+# RB-02 automatizado: libera espaço apagando SÓ arquivos temporários de UMA pasta.
+# Não precisa de sudo: a pasta pertence ao grupo "labdata", do qual o usuário faz parte.
+- name: "Remediação | limpeza de {{ target_dir }}"
+  hosts: "{{ target_host }}"
+  gather_facts: false
+  vars:
+    allowed_dirs: [/mnt/lab-data/cache]
+
+  tasks:
+    - name: Pasta precisa estar na allowlist do playbook
+      ansible.builtin.assert:
+        that: target_dir in allowed_dirs
+        fail_msg: "Pasta '{{ target_dir }}' não é permitida neste playbook"
+
+    - name: Evidência - uso do disco ANTES
+      ansible.builtin.command: "df -h {{ target_dir }}"
+      register: df_before
+      changed_when: false
+
+    - name: Encontrar arquivos temporários
+      ansible.builtin.find:
+        paths: "{{ target_dir }}"
+        patterns: "{{ patterns }}"
+        recurse: false
+        file_type: file
+      register: found
+
+    - name: Apagar arquivos temporários encontrados
+      ansible.builtin.file:
+        path: "{{ item.path }}"
+        state: absent
+      loop: "{{ found.files }}"
+      loop_control:
+        label: "{{ item.path }} ({{ (item.size / 1048576) | round(1) }} MB)"
+
+    - name: Evidência - uso do disco DEPOIS
+      ansible.builtin.command: "df -h {{ target_dir }}"
+      register: df_after
+      changed_when: false
+
+    - name: Resumo
+      ansible.builtin.debug:
+        msg:
+          - "Arquivos removidos: {{ found.matched }}"
+          - "Antes:  {{ df_before.stdout_lines[-1] }}"
+          - "Depois: {{ df_after.stdout_lines[-1] }}"

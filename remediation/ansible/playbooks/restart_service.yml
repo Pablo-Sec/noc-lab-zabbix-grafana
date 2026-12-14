@@ -1,0 +1,58 @@
+---
+# RB-01 automatizado: reinicia um serviço permitido e PROVA que ele voltou.
+# Não usa "become: true" de propósito: o become do Ansible exige sudo amplo.
+# Em vez disso chamamos exatamente o comando liberado no sudoers (menor privilégio).
+- name: "Remediação | reiniciar serviço {{ service_name }}"
+  hosts: "{{ target_host }}"
+  gather_facts: false
+  vars:
+    allowed_services: [nginx]
+
+  tasks:
+    - name: Serviço precisa estar na allowlist do playbook
+      ansible.builtin.assert:
+        that: service_name in allowed_services
+        fail_msg: "Serviço '{{ service_name }}' não é permitido neste playbook"
+
+    - name: Evidência - estado ANTES da remediação
+      ansible.builtin.command: "systemctl is-active {{ service_name }}"
+      register: before
+      changed_when: false
+      failed_when: false
+
+    - name: Evidência - últimas linhas do log do serviço
+      ansible.builtin.command: "journalctl -u {{ service_name }} -n 5 --no-pager"
+      register: journal
+      changed_when: false
+      failed_when: false
+
+    - name: Reiniciar o serviço (sudo restrito via /etc/sudoers.d/zbxremediate)
+      ansible.builtin.command: "sudo -n /usr/bin/systemctl restart {{ service_name }}"  # noqa: command-instead-of-module
+      changed_when: true
+      when: not ansible_check_mode
+
+    - name: Verificar - serviço ativo
+      ansible.builtin.command: "systemctl is-active {{ service_name }}"
+      register: after
+      changed_when: false
+      retries: 5
+      delay: 3
+      until: after.stdout == "active"
+      when: not ansible_check_mode
+
+    - name: Verificar - página responde HTTP 200
+      ansible.builtin.uri:
+        url: "{{ health_url }}"
+        status_code: 200
+      register: http
+      retries: 5
+      delay: 2
+      until: http.status == 200
+      when: health_url is defined and not ansible_check_mode
+
+    - name: Resumo
+      ansible.builtin.debug:
+        msg: >-
+          {{ service_name }}: antes={{ before.stdout | default('?') }}
+          depois={{ after.stdout | default('check-mode') }}
+          http={{ http.status | default('n/a') }}

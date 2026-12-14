@@ -1,0 +1,22 @@
+apiVersion: 1
+
+# Datasource criado automaticamente na subida do Grafana (configuração como código).
+# Usa a conta de serviço somente leitura svc-grafana — nunca o Admin do Zabbix.
+datasources:
+  - name: Zabbix
+    type: alexanderzobnin-zabbix-datasource
+    uid: zabbix
+    access: proxy
+    url: http://zabbix-web:8080/api_jsonrpc.php
+    isDefault: true
+    editable: true
+    jsonData:
+      authType: userLogin
+      username: $ZBX_GRAFANA_USER
+      trends: true
+      trendsFrom: 7d
+      trendsRange: 4d
+      cacheTTL: 1m
+      timeout: 30
+    secureJsonData:
+      password: $ZBX_GRAFANA_PASSWORD

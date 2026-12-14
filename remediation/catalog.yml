@@ -1,0 +1,22 @@
+# Catálogo de remediações PERMITIDAS (allowlist).
+# A chave é o valor da tag "remediation" no trigger do Zabbix.
+# Nada fora deste arquivo é executado, e só nos hosts listados em allowed_hosts.
+
+remediations:
+  restart-nginx:
+    description: Reinicia o Nginx e valida que a página volta a responder HTTP 200
+    playbook: restart_service.yml
+    allowed_hosts: [linux-endpoint]
+    timeout_seconds: 120
+    extra_vars:
+      service_name: nginx
+      health_url: http://localhost/
+
+  cleanup-lab-data:
+    description: Remove arquivos temporários (*.tmp, *.bak) da partição /mnt/lab-data
+    playbook: cleanup_disk.yml
+    allowed_hosts: [linux-endpoint]
+    timeout_seconds: 120
+    extra_vars:
+      target_dir: /mnt/lab-data/cache
+      patterns: ["*.tmp", "*.bak"]

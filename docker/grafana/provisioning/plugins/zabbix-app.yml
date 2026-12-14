@@ -1,0 +1,6 @@
+apiVersion: 1
+
+# Habilita o app do plugin Zabbix (necessário para o datasource e os painéis de problemas)
+apps:
+  - type: alexanderzobnin-zabbix-app
+    disabled: false

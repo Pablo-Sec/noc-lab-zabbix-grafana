@@ -1,0 +1,12 @@
+apiVersion: 1
+
+# Carrega os dashboards versionados em docker/grafana/dashboards/*.json
+providers:
+  - name: noc-lab
+    folder: NOC Lab
+    type: file
+    disableDeletion: true
+    allowUiUpdates: true
+    updateIntervalSeconds: 30
+    options:
+      path: /var/lib/grafana/dashboards
